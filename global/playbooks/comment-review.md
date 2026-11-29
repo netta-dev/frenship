@@ -26,4 +26,4 @@ Apply 1 or 2 through the symlink, and say it's an uncommitted change to the glob
 
 ## Report
 
-`build.md` step 8 carries the skipped findings as usual, plus the comment-reviewer's **Still flagged after 5 attempts** list verbatim when it has one.
+`build.md` step 9 carries the skipped findings as usual, plus the comment-reviewer's **Still flagged after 5 attempts** list verbatim when it has one.

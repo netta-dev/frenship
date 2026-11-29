@@ -44,6 +44,6 @@ Rules:
 | `low` | Short scoped tasks, latency-sensitive work, mechanical subagents. |
 | `medium` | Cost-sensitive work that still needs judgment. Often the sweet spot. |
 | `high` | The floor for intelligence-sensitive work. |
-| `xhigh` | Coding and agentic work — repeated tool calls, wide exploration. The start point for an implementer. |
+| `xhigh` | Work that improves with wider exploration. The start point for an implementer. |
 
 Lower effort buys fewer and more consolidated tool calls, less preamble, terser output; higher buys exploration and tokens. A cheaper model at higher effort often matches a stronger model at lower effort.

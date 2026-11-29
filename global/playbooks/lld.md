@@ -16,6 +16,7 @@ Current phase from the HLD's `Status` line. Confirm with the human if ambiguous.
 4. **Read relevant code** for change surface.
 5. **Verify external APIs** — check every vendor/library API the plan relies on against the installed package / vendor docs: exists, not deprecated, right *mode*, valid params, and *every* relied-on path. Non-derivable endpoints and per-provider telemetry are explicit fail-loud inputs or independently measured.
    - **Vendor behavior.** When the design rests on how a vendor's API behaves and a probe can confirm that behavior, propose the probe to the human before the first review round.
+   - **Version picks.** Before comparing versions, list every supported release line with its end-of-support date, from a live query. Re-derive the list when a constraint that pruned it is dropped.
 6. **Field-semantics changes** — when the plan changes an existing field's *semantics*, grep every reader of that field and mark each affected/unaffected in the plan.
 7. **UI changes**: screenshot current state via declared visual-testing MCP.
 
@@ -124,7 +125,7 @@ Manual: open X, do Y, verify Z.
 
 ## Risks / notes
 
-*Non-obvious gotchas, sequencing constraints, things future readers would miss from the code alone.*
+*Non-obvious gotchas, sequencing constraints, things future readers would miss from the code alone. If the project has already decided to accept a risk until a stated point, such as a config comment saying 'revisit before launch', list the risk with that point instead of designing a fix.*
 
 - **Risk / note.** One sentence.
 ~~~

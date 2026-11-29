@@ -31,14 +31,7 @@ One of:
 
 2. **Read.** For each comment the diff deletes, name where its knowledge now lives, or why it was false; restore it when neither holds. Check each comment the diff adds or changes against the code it describes, and send an overclaim to Rewrite.
 
-3. **Rewrite.** Read the code around each flagged comment (Read / Grep in the repo). A `unnecessary` or `section_divider` hit is a deletion; handle it yourself, and for a divider name the split that replaces it. A `citation` hit drops the reference outright, without a restatement or a pointer. When unsure whether a comment, or a sentence of one, should stay, delete it and mark it borderline in the report. Hand the rest to Sol on Codex in one synchronous call:
-
-   ```
-   codex exec -C <repo> -s read-only --ephemeral -m gpt-6.1-sol -c 'model_reasoning_effort="high"' \
-     -o /tmp/codex-comment-fix-<slug>.md "<prompt>"
-   ```
-
-   The prompt carries `@~/.claude/prose.md`'s rules, the full diff, and the full `comment-lint` JSON once, then per comment its `ref` and every listed rule with its text. Tell Sol to read the code around each comment before rewriting it. A `thin_docstring` or `wrong_altitude` hit needs the missing contract or role, so say that and include enough code to state it from. Ask for one rewrite per `ref`, nothing else. Check the exit status, then read the `-o` file.
+3. **Rewrite.** Read the code around each flagged comment (Read / Grep in the repo). A `unnecessary` or `section_divider` hit is a deletion; handle it yourself, and for a divider name the split that replaces it. A `citation` hit drops the reference outright, without a restatement or a pointer. When unsure whether a comment, or a sentence of one, should stay, delete it and mark it borderline in the report. Hand the rest to Sol on Codex in one synchronous call, per `~/.claude/playbooks/codex.md`: its pass table gives the model and effort, and §The call gives the command, with `-s read-only` and `comment-fix` as `<agent>`. Write the prompt file yourself instead of from an agent file. The prompt carries `@~/.claude/prose.md`'s rules, the full diff, and the full `comment-lint` JSON once, then per comment its `ref` and every listed rule with its text. Tell Sol to read the code around each comment before rewriting it. A `thin_docstring` or `wrong_altitude` hit needs the missing contract or role, so say that and include enough code to state it from. Ask for one rewrite per `ref`, nothing else. Check the exit status, then read the `-o` file.
 
 4. **Re-judge.** Run each rewrite back through the tool:
 

@@ -63,4 +63,4 @@ Check for `.claude/commands/release.md` in the workspace. If found, ask the huma
 
 ## 10. Celebrate
 
-For an HLD project, paste the HLD's `## Effort breakdown` estimate table into a text response so the human sees it inline. Then, in every project, send a short silly/fun/motivational message with emojis loosely related to what shipped, celebrating project-complete and telling the human to `/exit`. Programming humor, fun facts, puns, motivational quotes — whatever lightens the mood. Under 50 words for the celebratory bit.
+For an HLD project, paste the HLD's `## Effort breakdown` estimate table into a text response so the human sees it inline. Then, in every project, send a short, silly message with emojis about what shipped, celebrating project-complete and telling the human to `/exit`. Keep the celebration under 50 words.
