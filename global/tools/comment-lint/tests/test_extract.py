@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from comment_lint.extract import extract
 
 
@@ -38,4 +40,16 @@ def test_dart_ignore_directives_are_dropped(tmp_path):
     )
     assert _comments(tmp_path, "m.dart", source) == [
         (8, "// Waits for the first frame before reading the size."),
+    ]
+
+
+@pytest.mark.parametrize("suffix", [".service", ".path", ".timer", ".socket", ".target"])
+def test_systemd_unit_comments_are_extracted(tmp_path, suffix):
+    source = (
+        "[Unit]\n"
+        "# Starts after the network so the first fetch can resolve the host.\n"
+        "After=network-online.target\n"
+    )
+    assert _comments(tmp_path, f"app{suffix}", source) == [
+        (2, "# Starts after the network so the first fetch can resolve the host."),
     ]

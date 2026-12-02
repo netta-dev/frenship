@@ -24,6 +24,7 @@ codex exec -C <repo-or-worktree> -s <sandbox> --ephemeral -m <model> -c 'model_r
 - Run it with Bash `run_in_background`; read the `-o` file when the completion notification arrives. The turn ends while it runs — the ⏳ rule applies.
 - Keep reviewed files unchanged until both runs finish. Check Codex's exit status before using its report.
 - The prompt file holds the agent file's body with the frontmatter stripped, then the inputs.
+- Pass the prompt only through stdin from the file. With a prompt argument, Codex also reads stdin, and a background Bash leaves stdin open, so the call hangs.
 - Tool names in the body (Read, Grep, Agent) are Claude's. Codex maps them to its own shell; a fan-out instruction it can't follow it does inline.
 - To stop a run: `pgrep -f '[c]odex exec'` and kill that pid. Never `pkill -f 'codex exec'` — the pattern matches the shell that issued it.
 

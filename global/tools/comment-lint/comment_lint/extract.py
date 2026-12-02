@@ -30,6 +30,7 @@ SUPPORTED = {
     ".dart": "c-style", ".proto": "c-style", ".js": "c-style", ".mjs": "c-style", ".cjs": "c-style",
     ".toml": "hash", ".yaml": "hash", ".yml": "hash", ".ini": "hash", ".cfg": "hash",
     ".conf": "hash", ".sh": "hash", ".bash": "hash", ".zsh": "hash",
+    ".service": "hash", ".path": "hash", ".timer": "hash", ".socket": "hash", ".target": "hash",
 }
 
 # Files found by name rather than suffix, checked first: `.env.example`'s suffix is `.example`.
